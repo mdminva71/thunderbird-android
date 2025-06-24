@@ -29,6 +29,8 @@ data class GeneralSettings(
     val isUseLeftRightGestureNavigation: Boolean,
     val isChangeContactNameColor: Boolean,
     val isColorizeMissingContactPictures: Boolean,
+    val isUseBackgroundAsUnreadIndicator: Boolean,
+    val isShowComposeButtonOnMessageList: Boolean,
 )
 
 enum class BackgroundSync {
