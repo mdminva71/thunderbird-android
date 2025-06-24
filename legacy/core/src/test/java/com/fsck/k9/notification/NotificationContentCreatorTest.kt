@@ -166,6 +166,8 @@ class NotificationContentCreatorTest : RobolectricTest() {
                     isChangeContactNameColor = false,
                     isUseLeftRightGestureNavigation = true,
                     isColorizeMissingContactPictures = false,
+                    isUseBackgroundAsUnreadIndicator = false,
+                    isShowComposeButtonOnMessageList = false,
                 )
             },
         )

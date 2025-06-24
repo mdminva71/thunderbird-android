@@ -385,7 +385,7 @@ class MessageListFragment :
     }
 
     private fun initializeFloatingActionButton(view: View) {
-        isShowFloatingActionButton = K9.isShowComposeButtonOnMessageList
+        isShowFloatingActionButton = generalSettingsManager.getSettings().isShowComposeButtonOnMessageList
         if (isShowFloatingActionButton) {
             enableFloatingActionButton(view)
         } else {
@@ -685,7 +685,7 @@ class MessageListFragment :
             senderAboveSubject = generalSettingsManager.getSettings().isMessageListSenderAboveSubject,
             showContactPicture = generalSettingsManager.getSettings().isShowContactPicture,
             showingThreadedList = showingThreadedList,
-            backGroundAsReadIndicator = K9.isUseBackgroundAsUnreadIndicator,
+            backGroundAsReadIndicator = generalSettingsManager.getSettings().isUseBackgroundAsUnreadIndicator,
             showAccountChip = isShowAccountChip,
             density = K9.messageListDensity,
         )

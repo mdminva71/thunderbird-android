@@ -28,4 +28,6 @@ interface GeneralSettingsManager {
     fun setIsUseLeftRightGestureNavigation(isUseLeftRightGestureNavigation: Boolean)
     fun setIsChangeContactNameColor(isChangeContactNameColor: Boolean)
     fun setIsColorizeMissingContactPictures(isColorizeMissingContactPictures: Boolean)
+    fun setIsUseBackgroundAsUnreadIndicator(isUseBackgroundAsUnreadIndicator: Boolean)
+    fun setIsShowComposeButtonOnMessageList(isShowComposeButtonOnMessageList: Boolean)
 }

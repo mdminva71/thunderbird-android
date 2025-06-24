@@ -46,6 +46,8 @@ class BuildSwipeActionsTest {
             isUseLeftRightGestureNavigation = true,
             isChangeContactNameColor = false,
             isColorizeMissingContactPictures = false,
+            isUseBackgroundAsUnreadIndicator = false,
+            isShowComposeButtonOnMessageList = false,
         )
 
     @Test
@@ -407,6 +409,13 @@ private class FakeGeneralSettingsManager(
     override fun setIsChangeContactNameColor(isChangeContactNameColor: Boolean) = error("not implemented")
 
     override fun setIsColorizeMissingContactPictures(isColorizeMissingContactPictures: Boolean) = error(
+        "not implemented",
+    )
+    override fun setIsUseBackgroundAsUnreadIndicator(
+        isUseBackgroundAsUnreadIndicator: Boolean,
+    ) = error("not implemented")
+
+    override fun setIsShowComposeButtonOnMessageList(isShowComposeButtonOnMessageList: Boolean) = error(
         "not implemented",
     )
 }
