@@ -38,7 +38,8 @@ class GeneralSettingsDataStore(
                 .isColorizeMissingContactPictures
             "messagelist_background_as_unread_indicator" -> generalSettingsManager.getSettings()
                 .isUseBackgroundAsUnreadIndicator
-            "show_compose_button" -> generalSettingsManager.getSettings().isShowComposeButtonOnMessageList
+            "show_compose_button" -> generalSettingsManager.getSettings()
+                .isShowComposeButtonOnMessageList
             "threaded_view" -> K9.isThreadedViewEnabled
             "messageview_fixedwidth_font" -> K9.isUseMessageViewFixedWidthFont
             "messageview_autofit_width" -> K9.isAutoFitWidth
@@ -50,6 +51,7 @@ class GeneralSettingsDataStore(
             "sync_debug_logging" -> K9.isSyncLoggingEnabled
             "sensitive_logging" -> K9.isSensitiveDebugLoggingEnabled
             "volume_navigation" -> K9.isUseVolumeKeysForNavigation
+            "left_right_gesture_navigation" -> generalSettingsManager.getSettings().isUseLeftRightGestureNavigation
             "enable_telemetry" -> K9.isTelemetryEnabled
             else -> defValue
         }
@@ -66,15 +68,14 @@ class GeneralSettingsDataStore(
             "messagelist_sender_above_subject" -> setIsMessageListSenderAboveSubject(
                 isMessageListSenderAboveSubject = value,
             )
+
             "messagelist_show_contact_name" -> setIsShowContactName(isShowContactName = value)
             "messagelist_change_contact_name_color" -> setIsChangeContactNameColor(isChangeContactNameColor = value)
             "messagelist_show_contact_picture" -> setIsShowContactPicture(isShowContactPicture = value)
-            "messagelist_colorize_missing_contact_pictures" -> setIsColorizeMissingContactPictures(
-                isColorizeMissingContactPictures = value,
-            )
-            "messagelist_background_as_unread_indicator" -> setIsUseBackgroundAsUnreadIndicator(
-                isUseBackgroundAsUnreadIndicator = value,
-            )
+            "messagelist_colorize_missing_contact_pictures" ->
+                setIsColorizeMissingContactPictures(isColorizeMissingContactPictures = value)
+            "messagelist_background_as_unread_indicator" ->
+                setIsUseBackgroundAsUnreadIndicator(isUseBackgroundAsUnreadIndicator = value)
             "show_compose_button" -> setIsShowComposeButtonOnMessageList(isShowComposeButtonOnMessageList = value)
             "threaded_view" -> K9.isThreadedViewEnabled = value
             "messageview_fixedwidth_font" -> K9.isUseMessageViewFixedWidthFont = value
@@ -87,6 +88,7 @@ class GeneralSettingsDataStore(
             "sync_debug_logging" -> K9.isSyncLoggingEnabled = value
             "sensitive_logging" -> K9.isSensitiveDebugLoggingEnabled = value
             "volume_navigation" -> K9.isUseVolumeKeysForNavigation = value
+            "left_right_gesture_navigation" -> setIsUseLeftRightGestureNavigation(isUseLeftRightGestureNavigation = value)
             "enable_telemetry" -> setTelemetryEnabled(value)
             else -> return
         }
@@ -320,18 +322,19 @@ class GeneralSettingsDataStore(
         generalSettingsManager.setIsShowContactName(isColorizeMissingContactPictures)
     }
 
+    private fun setIsUseLeftRightGestureNavigation(isUseLeftRightGestureNavigation: Boolean) {
+        skipSaveSettings = true
+        generalSettingsManager.setIsUseLeftRightGestureNavigation(isUseLeftRightGestureNavigation)
+    }
+
     private fun setIsUseBackgroundAsUnreadIndicator(isUseBackgroundAsUnreadIndicator: Boolean) {
         skipSaveSettings = true
-        generalSettingsManager.setIsUseBackgroundAsUnreadIndicator(
-            isUseBackgroundAsUnreadIndicator = isUseBackgroundAsUnreadIndicator,
-        )
+        generalSettingsManager.setIsUseBackgroundAsUnreadIndicator(isUseBackgroundAsUnreadIndicator)
     }
 
     private fun setIsShowComposeButtonOnMessageList(isShowComposeButtonOnMessageList: Boolean) {
         skipSaveSettings = true
-        generalSettingsManager.setIsShowComposeButtonOnMessageList(
-            isShowComposeButtonOnMessageList = isShowComposeButtonOnMessageList,
-        )
+        generalSettingsManager.setIsShowComposeButtonOnMessageList(isShowComposeButtonOnMessageList)
     }
 
     private fun appThemeToString(theme: AppTheme) = when (theme) {
